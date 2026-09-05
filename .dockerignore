@@ -1,0 +1,10 @@
+.git
+.venv
+data
+artifacts
+*.log
+__pycache__
+.pytest_cache
+.ruff_cache
+notebooks
+tests

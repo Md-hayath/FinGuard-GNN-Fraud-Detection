@@ -157,6 +157,14 @@ ENV/
 env.bak/
 venv.bak/
 
+# FinGuard: datasets and large build outputs
+data/
+artifacts/*.pt
+artifacts/scores.parquet
+artifacts/edges.parquet
+*.log
+outputs/
+
 # Spyder project settings
 .spyderproject
 .spyproject
@@ -216,3 +224,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#gudie/
+/GUIDE.md
