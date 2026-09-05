@@ -10,8 +10,7 @@ It is trained and evaluated on the public **Elliptic Bitcoin** dataset. A
 Streamlit dashboard shows the resulting alert queue and, for any flagged
 transaction, why the model scored it the way it did.
 
-> Portfolio / learning project. Public data only — not a production compliance system.
-> New to neural networks? Read [GUIDE.md](GUIDE.md) first — it explains every idea from scratch.
+
 
 ---
 
