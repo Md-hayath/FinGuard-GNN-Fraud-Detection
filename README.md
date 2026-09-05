@@ -10,11 +10,15 @@ model, score every transaction, and serve the results in a dashboard that shows
 *why* each transaction was flagged. I also benchmarked it against non-graph models
 so I could see honestly where the graph approach helps and where it doesn't.
 
+<<<<<<< HEAD
 Trained and evaluated on the public **Elliptic Bitcoin** dataset (203,769
 transactions, 234,355 payment edges).
 
 > Learning / portfolio project on public data — not a production compliance system.
 > If you're new to neural networks, [GUIDE.md](GUIDE.md) explains every idea from scratch.
+=======
+
+>>>>>>> 4a697edac1ae9361d09c213356f3581d4a162892
 
 ---
 
