@@ -13,8 +13,6 @@ and where it doesn't.
 Built and evaluated on the public **Elliptic Bitcoin** dataset — 203,769
 transactions, 234,355 payment edges.
 
-> Portfolio project on public data — not a production compliance system.
-> [GUIDE.md](GUIDE.md) is a longer write-up with the concepts explained from the ground up.
 
 ---
 
@@ -23,12 +21,12 @@ transactions, 234,355 payment edges.
 ### Architecture
 
 ```
-                        ┌──────────────────────────────────────────────┐
-   Elliptic dataset     │                  data.py                     │
-   (3 CSV files,   ───► │  download + cache      build graph tensors   │
+                        ┌──────────────────────────────────────────── ──┐
+   Elliptic dataset     │                  data.py                      │
+   (3 CSV files,   ───► │  download + cache      build graph tensors    │
     auto-downloaded)    │  data/elliptic/        x, edge_index, y       │
                         │                        split BY TIME          │
-                        └───────────────────────┬──────────────────────┘
+                        └───────────────────────┬───────────────────── ─┘
                                                 │ Graph(train / val / test)
                                                 ▼
                         ┌──────────────────────────────────────────────┐
@@ -37,20 +35,20 @@ transactions, 234,355 payment edges.
                         │  x: (203769, 165) ─► (203769, 170)           │
                         └───────────────────────┬──────────────────────┘
                                                 ▼
-             ┌─────────────────────────┐   ┌────────────────────────────┐
-             │       model.py          │   │        train.py            │
+             ┌─────────────────────────┐   ┌────────────────────────── ──┐
+             │       model.py          │   │        train.py             │
              │  GraphSAGE              │◄──│  focal loss, AdamW          │
              │  170 → 128 → 128 → 1    │   │  early stop on val AUC-PR   │
-             └─────────────────────────┘   └───────────┬────────────────┘
+             └─────────────────────────┘   └───────────┬────────────── ──┘
                                                        │ artifacts/model.pt
                                                        │ artifacts/metrics.json
                                                        ▼
-        ┌──────────────────────┐            ┌────────────────────────────┐
-        │     baseline.py      │            │        predict.py          │
-        │ logreg + gradient    │            │  score all 203k nodes      │
+        ┌──────────────────────┐            ┌────────────────────────── ──┐
+        │     baseline.py      │            │        predict.py           │
+        │ logreg + gradient    │            │  score all 203k nodes       │
         │ boosting (no graph)  │            │  ► artifacts/scores.parquet │
         │ ► baselines.json     │            │  ► artifacts/edges.parquet  │
-        └──────────────────────┘            └───────────┬────────────────┘
+        └──────────────────────┘            └───────────┬─────────────── ─┘
                                                         ▼
                                    ┌────────────────────────────────────┐
                                    │            dashboard.py            │
